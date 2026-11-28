@@ -15,4 +15,4 @@ ok - fm-spawn: the launch, task record, and busy extension match the pre-seam by
 skip: fish not installed
 ok - fm-spawn: the wrapper's env names parse as static --env pairs in every pane shell
 all fm-spawn-sandbox tests passed
-EXIT=0
+env -u DISABLE_AUTOUPDATER bash tests/fm-spawn-sandbox.test.sh  22.75s user 16.52s system 59% cpu 1:05.70 total
