@@ -1,0 +1,77 @@
+== Scenario A: real bwrap wrapper predating --env: spawn refused up front
+exit=1
+error: sandbox profile strict cannot be applied: the sandbox wrapper '/tmp/fm-live-sbx.Dyi4ip/old/old-wrapper' does not accept --profile strict with --ro, --rw, --rw-create, --env and --host-helper (profile unknown or wrapper too old); fix the wrapper named in config/sandbox, or --sandbox off where config/sandbox enforce=on allows it, and the worker was not launched
+wrapper calls:
+WRAP --profile strict --worktree /tmp/fm-live-sbx.Dyi4ip/old/project --ro /tmp/fm-live-sbx.Dyi4ip/old/project --rw /tmp/fm-live-sbx.Dyi4ip/old/project --rw-create /tmp/fm-live-sbx.Dyi4ip/old/project/.fm-probe --env PATH --host-helper /etc/profiles/per-user/dominikbullo/bin/true --dry-run -- true
+task record exists? no
+pane launched? no
+
+== Scenario B: real bwrap wrapper accepting every flag: spawn wrapped and worker runs inside bwrap
+exit=0
+spawned sbx-new-b1 harness=omp kind=scout window=firstmate:fm-sbx-new-b1 worktree=/tmp/fm-live-sbx.Dyi4ip/new/wt sandbox=strict
+record sandbox field: sandbox=strict
+wrapper calls:
+  WRAP --profile strict --worktree /tmp/fm-live-sbx.Dyi4ip/new/project --ro /tmp/fm-live-sbx.Dyi4ip/new/project --rw /tmp/fm-live-sbx.Dyi4ip/new/project --rw-create /tmp/fm-live-sbx.Dyi4ip/new/project/.fm-probe --env PATH --host-helper /etc/profiles/per-user/dominikbullo/bin/true --dry-run -- true
+launch file: none
+-- pane launch log (agent segment):
+new-wrapper' '--profile' 'strict' '--worktree' '/tmp/fm-live-sbx.Dyi4ip/new/wt' '--ro' '{run-worktree}/bin' '--ro' '{run-worktree}/.agents' '--ro' '{run-worktree}/.omp' '--rw-create' '/tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.status' '--rw-create' '/tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.turn-ended' '--rw' '/tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.inbox' '--rw' '/tmp/fm
+-- probe inside real bwrap via the same wrapper and binds:
+(args parsed: 1194 chars)
+-- launch log head:
+export COMPACT_ADVISER_DISABLE=1; export FM_TASK_INBOX='/tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.inbox'; '{run-worktree}/bin
+-- launch segment tail: /fm-live-sbx.Dyi4ip/new/wt' -e '/tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.omp-ext.ts' "$('{run-worktree}/bin/fm-operational-input.sh' encode launch-brief < '/tmp/fm-live-sbx.Dyi4ip/new/home/data/sbx-new-b1/launch-brief.md')"
+-- wrapper argv:
+-- inside: is bwrap? systemd
+-- running real wrapper call under bwrap with probe in place of omp
+-- real wrapper argv from the launch text (44 words):
+  /tmp/fm-live-sbx.Dyi4ip/new/new-wrapper
+  --profile
+  strict
+  --worktree
+  /tmp/fm-live-sbx.Dyi4ip/new/wt
+  --ro
+  {run-worktree}/bin
+  --ro
+  {run-worktree}/.agents
+  --ro
+  {run-worktree}/.omp
+  --rw-create
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.status
+  --rw-create
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.turn-ended
+  --rw
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.inbox
+  --rw
+  /tmp/fm-live-sbx.Dyi4ip/new/home/data/sbx-new-b1
+  --ro
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.git-hooks
+  --ro
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.omp-ext.ts
+  --rw
+  /tmp/fm-sbx-new-b1
+  --rw
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.sbx/events.g1795983169.2346035.10031
+  --env
+  COMPACT_ADVISER_DISABLE
+  --env
+  FM_TASK_INBOX
+  --env
+  FM_TASK_ID
+  --env
+  GOTMPDIR
+  --env
+  TRACEPARENT
+  --env
+  LAVISH_AXI_HOST
+  --env
+  LAVISH_AXI_PORT
+  --host-helper
+  /tmp/fm-live-sbx.Dyi4ip/new/home/state/sbx-new-b1.sbx/relay-helper
+  --
+PROBE inside: FM_TASK_ID=sbx-new-b1 pwd=/tmp/fm-live-sbx.Dyi4ip/new/wt
+PROBE worktree visible: yes
+PROBE state/ contents: sbx-new-b1.git-hooks sbx-new-b1.inbox sbx-new-b1.omp-ext.ts sbx-new-b1.sbx sbx-new-b1.status sbx-new-b1.turn-ended 
+PROBE other case dir contents: ls: cannot access '/tmp/fm-live-sbx.Dyi4ip/old': No such file or directory 
+PROBE host HOME visible: .no-mistakes 
+PROBE worktree writable: yes
+probe rc=0
