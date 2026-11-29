@@ -1,0 +1,16 @@
+ Warning: Failed to load extension ~/.omp/plugins/node_modules/pi-lens/dist/index.js: Failed to load extension:
+ ~/.omp/plugins/node_modules/pi-lens/dist/index.js import…
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Update Available
+ New version 19.3.0 is available. Run: omp update
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+ Reply with exactly: ok. Then wait for my next question about git branches.
+
+
+ ok
+
+❯ what branch am I on right now?
+ ◒ Opus 5.5 · 🌳 86f3a7716597/01M8MDMFR82EXS7Z2F2EDH0D89 · ⑂ detached                     ◫ 6.8%/1M ⟲ · ⤵ 1.6K · ⤴ 140
