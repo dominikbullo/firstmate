@@ -1,0 +1,5 @@
+# after teardown: state/sbx1.sbx exists?
+ls: cannot access '/tmp/fm-lab.nfMc8E/state/sbx1.sbx': No such file or directory
+# relay processes for lab:
+none
+# bwrap for lab: 0 processes

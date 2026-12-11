@@ -1,0 +1,12 @@
+window=primary:fm-sbx1
+endpoint_task_id=sbx1
+worktree=~/.treehouse/labproj-6e64af/1/labproj
+project=/tmp/fm-lab.nfMc8E/projects/labproj
+harness=omp
+kind=scout
+tasktmp=/tmp/fm-sbx1
+model=default
+effort=default
+sandbox=lab
+busy_gen=g1797003360.2035541.3971
+spawn_gen=s1797003360.2034876.30941

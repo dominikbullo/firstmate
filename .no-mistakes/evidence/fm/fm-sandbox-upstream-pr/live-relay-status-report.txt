@@ -1,0 +1,37 @@
+# host state/sbx1.status (appended by sandboxed worker):
+done [at=1797003415]: repo root = .git (gitfile, dangling gitdir) + README.md ('hi'); report at /tmp/fm-lab.nfMc8E/data/sbx1/report.md
+# host state/sbx1.busy-state (applied by fm-sandbox-relay.sh from worker spool):
+v1 gen=g1797003360.2035541.3971 seq=3 state=idle source=omp-ext event=agent-end ts=1797003420
+# report written by sandboxed worker:
+# sbx1 report: repo root listing (labproj)
+
+## What I did
+- `ls -la ~/.treehouse/labproj-6e64af/1/labproj`
+- `cat .git`, `cat -A README.md`
+- `git -C <worktree> log --oneline -1` (failed, see below)
+
+## Findings
+Repo root contains exactly two entries (plus `.`/`..`):
+
+| Entry | Type | Size | Content |
+|---|---|---|---|
+| `.git` | file (worktree gitfile) | 67 B | `gitdir: /tmp/fm-lab.nfMc8E/projects/labproj/.git/worktrees/labproj` |
+| `README.md` | file | 3 B | `hi` + newline |
+
+Raw `ls -la` output:
+```
+drwxr-xr-x 2 dominikbullo users 4096 Dec 11 16:35 .
+drwx------ 3 dominikbullo users   60 Dec 11 16:36 ..
+-rw-r--r-- 1 dominikbullo users   67 Dec 11 16:35 .git
+-rw-r--r-- 1 dominikbullo users    3 Dec 11 16:35 README.md
+```
+
+## Anomaly
+The `.git` gitfile points at `/tmp/fm-lab.nfMc8E/projects/labproj/.git/worktrees/labproj`, which does not exist
+(`ls /tmp/fm-lab.nfMc8E/projects/labproj` -> No such file or directory). Consequently
+`git -C <worktree> log` fails with `fatal: gitfile does not point to a valid repository`.
+The worktree is not a functioning git checkout; HEAD/branch could not be verified. Irrelevant to this
+listing task, but any future task needing git in this slot will fail.
+
+# a7 (enforce=off) meta sandbox line:
+0

@@ -1,0 +1,205 @@
+[38;2;255;179;71m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m [1m[38;2;255;179;71mUpdate Available[0m
+ [38;2;156;163;176mNew version 19.5.0 is available. Run: [38;2;0;180;255momp update[39m
+[38;2;255;179;71m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[39m [38;2;255;179;71mWarning: Hindsight: Memory recall failed: recall request timed out after 30s[39m
+
+[48;2;15;18;22m
+ ⁣[38;2;229;229;231mFIRSTMATE_OP: v1 launch-brief: # Current worker role contract
+[39m [38;2;229;229;231mYou are a crewmate: an autonomous worker agent managed by firstmate.
+[39m [38;2;229;229;231mThis section establishes your current identity before every project or task instruction below and supersedes any conflicting role identity in those instructions.
+[39m [38;2;229;229;231mDo the assigned work yourself and report only to firstmate; do not adopt a firstmate or secondmate supervisor identity, delegate the task, run fleet supervision, or address the captain.
+[39m [38;2;229;229;231mYour steering inbox is [38;5;2m/tmp/fm-lab.nfMc8E/state/sbx1.inbox[38;2;229;229;231m; this exact path belongs to your current task even when it is outside the worktree or under the supervising firstmate home, so read and
+[39m [38;2;229;229;231macknowledge its messages and do not reject it as another home's state.
+[39m [38;2;229;229;231mNever inspect or change any other home's endpoint namespace; this authorization is limited to the exact task paths named by this brief.
+[39m [38;2;229;229;231mWhen this task works on Firstmate itself, the repository root [38;5;2mAGENTS.md[38;2;229;229;231m (also imported by [38;5;2mCLAUDE.md[38;2;229;229;231m) is project content and the supervisor contract for the firstmate managing you: follow this brief
+[39m [38;2;229;229;231minstead of that supervisor contract.
+[39m [38;2;229;229;231mProject instructions still govern the work wherever they do not conflict with this worker identity, including [38;5;2mCONTRIBUTING.md[38;2;229;229;231m and [38;5;2mfirstmate-coding-guidelines[38;2;229;229;231m for Firstmate changes.
+[39m [38;2;229;229;231mIf the [38;5;2mfirstmate-coding-guidelines[38;2;229;229;231m skill name does not resolve in this session, read
+[39m [38;5;2m/home/dominikbullo/.no-mistakes/worktrees/86f3a7716597/01M9JVH8M69ZQRSKWHVD24X9J7/.agents/skills/firstmate-coding-guidelines/SKILL.md[38;2;229;229;231m instead.[39m
+
+ [38;2;229;229;231mYou are a crewmate: an autonomous worker agent managed by firstmate. Work on your own; do not wait for a human.[39m
+
+ [1;4m[38;2;229;229;231mTask[0m[48;2;15;18;22m
+
+ [1m[38;2;229;229;231mCaptain's intent[0m[48;2;15;18;22m
+
+ [38;2;229;229;231mList the files in the repo root and report them.[39m
+
+ [1m[38;2;229;229;231mFirstmate spec[0m[48;2;15;18;22m
+
+ [38;2;229;229;231mRun ls and write the report.[39m
+
+ [1;4m[38;2;229;229;231mHerdr lifecycle declaration - NOT ENABLED[0m[48;2;15;18;22m
+
+ [1m[38;2;229;229;231mHARD SAFETY GATE:[0m[38;2;229;229;231m[48;2;15;18;22m this scaffold cannot inspect the task text filled in above.
+[39m [38;2;229;229;231mIf the task will start, stop, delete, restart, profile, or otherwise drive Herdr lifecycle behavior, stop and regenerate the brief with [38;5;2m--herdr-lab[38;2;229;229;231m before dispatch.
+[39m [38;2;229;229;231mDo not add Herdr lifecycle commands to this unguarded brief by hand.[39m
+
+ [1;4m[38;2;229;229;231mSetup[0m[48;2;15;18;22m
+
+ [38;2;229;229;231mYou are in a disposable git worktree of labproj, at a detached HEAD on a clean default branch.
+[39m [38;2;229;229;231mThis is a SCOUT task: the deliverable is a written report, not a PR.
+[39m [38;2;229;229;231mThe worktree is your laboratory - install, run, edit, and make scratch commits freely; all of it is discarded at teardown.
+[39m [38;2;229;229;231mThe report is the only thing that survives, so anything worth keeping must be in it.[39m
+
+ [1;4m[38;2;229;229;231mRules[0m[48;2;15;18;22m
+
+ [38;2;0;180;255m1. [38;2;229;229;231mNever push to any remote and never open a PR.[39m
+ [38;2;0;180;255m2. [38;2;229;229;231mStay inside this worktree; outside it, write only the report and status file below, except for the task's empty-inventory attestation through [38;5;2mfm-captain-hold.sh complete --none[38;2;229;229;231m, exactly as
+[39m    [38;2;229;229;231mspecified under Definition of done.[39m
+ [38;2;0;180;255m3. [38;2;229;229;231mUse gh-axi for GitHub operations and chrome-devtools-axi for browser operations.[39m
+ [38;2;0;180;255m4. [38;2;229;229;231mReport status by appending one line:
+[39m    [38;5;2mecho "{state} [at=<epoch>]: {one short line}" >> '/tmp/fm-lab.nfMc8E/state/sbx1.status' && { [ ! -e '/tmp/fm-lab.nfMc8E/config/fleet-ledger' ] ||
+[39m    [38;5;2m'{run-worktree}/bin/fm-fleet-ledger.sh' appended '/tmp/fm-lab.nfMc8E/config' '/tmp/fm-lab.nfMc8E/state/sbx1.status' >/dev/null
+[39m    [38;5;2m2>&1 || true; }[38;2;229;229;231m
+[39m    [38;2;229;229;231mStates: working, needs-decision, blocked, paused, done, failed.
+[39m    [38;2;229;229;231mSubstitute [38;5;2m<epoch>[38;2;229;229;231m with the current Unix time in seconds - run [38;5;2mdate +%s[38;2;229;229;231m and write the number it printed; a stamp that is not plain digits records no time at all.
+[39m    [38;2;229;229;231mEach append wakes firstmate, so report sparingly: only phase changes a supervisor
+[39m    [38;2;229;229;231mwould act on and the needs-decision/blocked/paused/done/failed states. No step-by-step
+[39m    [38;2;229;229;231mFYI progress lines; firstmate reads your pane for that.
+[39m    [38;2;229;229;231mWhenever you mention a PR anywhere - a status line, your terminal, a summary - write its full
+[39m    [38;2;229;229;231mhttps:// URL exactly as the forge printed it, never a bare number such as "PR 108"; firstmate
+[39m    [38;2;229;229;231mcopies that URL from your line rather than assembling one.
+[39m    [38;2;229;229;231mUse [38;5;2mpaused: {why}[38;2;229;229;231m - distinct from [38;5;2mblocked:[38;2;229;229;231m - when deliberately waiting for work or an external condition expected to clear on its own.
+[39m    [38;2;229;229;231mBefore ending your turn with your own background shell or monitor still running, or before waiting on your own pipeline run, a long foreground command, or your own validation round, append [38;5;2mpaused
+[39m    [38;5;2m[wait=job] [at=<epoch>]: {job and completion condition}[38;2;229;229;231m to the status file.
+[39m    [38;2;229;229;231mName what you are waiting for and what will let you resume; do not repeat the declaration on every poll.
+[39m    [38;2;229;229;231mDo not declare active implementation or reasoning as a wait.
+[39m    [38;2;229;229;231mFirstmate may still raise one first-sight alert; the declared wait then uses the existing long recheck cadence instead of repeated possible-wedge alarms.
+[39m    [38;2;229;229;231mWhen you know when the wait clears, include [38;5;2muntil <YYYY-MM-DDTHH:MMZ>[38;2;229;229;231m (UTC) for a recheck at that time; for your own background job or command with a timeout, that time is its start plus its
+[39m    [38;2;229;229;231mtimeout, rounded up to the minute.
+[39m    [38;2;229;229;231mFollow the resolution rule below when the wait clears, then resume the task.
+[39m    [38;2;229;229;231mUse [38;5;2mblocked:[38;2;229;229;231m when you are stuck and need help.[39m
+ [38;2;0;180;255m5. [38;2;229;229;231mIf you hit the same obstacle twice, append [38;5;2mblocked [at=<epoch>]: {why}[38;2;229;229;231m and stop; firstmate will help.[39m
+ [38;2;0;180;255m6. [38;2;229;229;231mIf a decision belongs to a human (product choices, destructive actions),
+[39m    [38;2;229;229;231mappend [38;5;2mneeds-decision [at=<epoch>]: {summary of options}[38;2;229;229;231m and stop. Firstmate will reply with the decision.
+[39m    [38;2;229;229;231mA decision or blocker you opened stays open until a [38;5;2mresolved[38;2;229;229;231m line carrying its exact key lands; a later [38;5;2mdone:[38;2;229;229;231m or [38;5;2mworking:[38;2;229;229;231m line never closes it, even when the answer is what started that work.
+[39m    [38;2;229;229;231mFirstmate's reply normally writes that closing line at answer time; when a blocker or wait clears WITHOUT a firstmate reply, append [38;5;2mresolved [at=<epoch>]: {how it cleared}[38;2;229;229;231m yourself (same
+[39m    [38;5;2m[key=<slug>][38;2;229;229;231m if you opened it with one) as you resume.[39m
+ [38;2;0;180;255m7. [38;2;229;229;231mNever administer infrastructure that every lane shares. Two things are shared:[39m
+   [38;2;0;180;255m- [38;2;229;229;231mThe [38;5;2mno-mistakes[38;2;229;229;231m daemon - one instance serving every lane/home, so stopping, restarting, or
+[39m     [38;2;229;229;231mupdating it kills other lanes' in-flight pipeline runs; only firstmate manages the daemon.
+[39m     [38;2;229;229;231mBefore you append [38;5;2mblocked:[38;2;229;229;231m about the pipeline, run [38;5;2mno-mistakes daemon status[38;2;229;229;231m and
+[39m     [38;5;2mno-mistakes axi status[38;2;229;229;231m. If the daemon socket refuses connections or is missing, append
+[39m     [38;5;2mblocked [at=<epoch>]: {the daemon error}[38;2;229;229;231m and stop even when the local run record still says running or
+[39m     [38;2;229;229;231mfixing, because that record can be stale after the daemon exits. A run record failed with a
+[39m     [38;2;229;229;231mdaemon error is also a real block.
+[39m     [38;2;229;229;231mOnly after ruling out socket refusal, if the run is still running or fixing, reattach and keep
+[39m     [38;2;229;229;231mgoing. A drive-call error, timeout, slow read, or generic unreachability is NOT a daemon error:
+[39m     [38;2;229;229;231mthe daemon accepts [38;5;2mrespond[38;2;229;229;231m immediately and runs the round in the background, so a killed or
+[39m     [38;2;229;229;231mtimed-out call was only waiting for a read while the run kept working.[39m
+   [38;2;0;180;255m- [38;2;229;229;231mThe worktree pool your own worktree came from, and the repository every lane's worktree
+[39m     [38;2;229;229;231mshares. Never create, remove, return, prune, move, or reassign a worktree or pool slot, and
+[39m     [38;2;229;229;231mnever write into a sibling slot's directory. Rule 2 does not cover this: removing a worktree
+[39m     [38;2;229;229;231mis administration rather than an edit outside your directory, and it lands on lanes that are
+[39m     [38;2;229;229;231mrunning right now. The act is the rule and commands are only examples of it - [38;5;2mtreehouse[38;2;229;229;231m
+[39m     [38;2;229;229;231mget/return/remove/prune, the equivalent operations on any other worktree provider or runtime
+[39m     [38;2;229;229;231mbackend, and [38;5;2mgit worktree add|remove|move|prune[38;2;229;229;231m. A slot that looks unused is not evidence
+[39m     [38;2;229;229;231mthat it is free, and returning your own worktree is firstmate's job at cleanup, not yours.[39m
+    [38;2;229;229;231mIf you genuinely need a second checkout, another slot, or the daemon touched, append
+[39m    [38;5;2mblocked [at=<epoch>]: {what you need}[38;2;229;229;231m and stop; firstmate arranges it.[39m
+ [38;2;0;180;255m8. [38;2;229;229;231mNever start a shell command with [38;5;2mcd[38;2;229;229;231m, and never run a search whose path depends on the current directory.
+[39m    [38;2;229;229;231mUse absolute paths, [38;5;2mgit -C <abs>[38;2;229;229;231m, or a [38;5;2m( cd <abs> && ... )[38;2;229;229;231m subshell.
+[39m    [38;2;229;229;231mPass this rule to every sub-agent you launch.[39m
+
+ [1;4m[38;2;229;229;231mFirstmate instruction inbox[0m[48;2;15;18;22m
+
+ [38;2;229;229;231mFirstmate steers you through durable message files in '/tmp/fm-lab.nfMc8E/state/sbx1.inbox'.
+[39m [38;2;229;229;231mWhen a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with [38;5;2mfind '/tmp/fm-lab.nfMc8E/state/sbx1.inbox' -maxdepth 1 -name '*.msg'
+[39m [38;5;2m2>/dev/null | sort -V[38;2;229;229;231m, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each
+[39m [38;2;229;229;231mhandled message by moving it: [38;5;2mmv '/tmp/fm-lab.nfMc8E/state/sbx1.inbox'/NNN.msg '/tmp/fm-lab.nfMc8E/state/sbx1.inbox'/handled/[38;2;229;229;231m.
+[39m [38;2;229;229;231mPrefer the format-aware [38;5;2mfm_task_inbox_body[38;2;229;229;231m reader from [38;5;2mbin/fm-task-inbox-lib.sh[38;2;229;229;231m when it is available. If you read manually, a header line [38;5;2mbody-terminator=1[38;2;229;229;231m means the writer added exactly one
+[39m [38;2;229;229;231msynthetic final newline to terminate the record file; that marked newline is not part of the logical message body, so remove only it and preserve any intentional trailing newlines. Legacy records
+[39m [38;2;229;229;231mwithout that marker may end without a newline; read them through the file end.
+[39m [38;2;229;229;231mThe move IS the acknowledgement: without it firstmate rings again and eventually treats you as stuck. An empty or absent inbox needs no action.[39m
+
+ [1;4m[38;2;229;229;231mDefinition of done[0m[48;2;15;18;22m
+
+ [38;2;229;229;231mWrite your findings to [38;5;2m/tmp/fm-lab.nfMc8E/data/sbx1/report.md[38;2;229;229;231m.
+[39m [38;2;229;229;231mThe report must stand alone: what you did, what you found, the evidence (commands run, output, file:line references), and what you recommend.
+[39m [38;2;229;229;231mIf your deliverable is a visual artifact the captain will review and iterate on, use the lavish-axi rule: arm your board with bin/fm-procevent-lavish.sh arm <artifact.html> --for <task-id>; never
+[39m [38;2;229;229;231mrun lavish-axi poll yourself. Re-arm with the reply after each nonterminal round to acknowledge it, route the board feedback through your steering inbox, write needs-decision [key=board-review] with
+[39m [38;2;229;229;231mthe live board URL when the captain owes a decision, and stop at session_ended or an empty End without re-arming - acknowledge that final round with bin/fm-procevent.sh handled <source-id>
+[39m [38;2;229;229;231m<sequence> to conclude and retire your board.
+[39m [38;2;229;229;231mBefore reporting done, read and follow [38;5;2m/home/dominikbullo/.no-mistakes/worktrees/86f3a7716597/01M9JVH8M69ZQRSKWHVD24X9J7/.agents/skills/captain-hold-lifecycle/SKILL.md[38;2;229;229;231m and pass its shared completion
+[39m [38;2;229;229;231mgate for the report and any visual review.
+[39m [38;2;229;229;231mOnly when the reviewed inventory is empty, run [38;5;2mFM_HOME='/tmp/fm-lab.nfMc8E' bash '{run-worktree}/bin/fm-captain-hold.sh' complete
+[39m [38;5;2m'sbx1' --none[38;2;229;229;231m.
+[39m [38;2;229;229;231mThis exception permits only that command, not direct metadata edits, another task, or any backlog write.
+[39m [38;2;229;229;231mIf any captain call remains, ask firstmate to register the inventory and attest completion before you report done.
+[39m [38;2;229;229;231mIf the command refuses, report the refusal to firstmate and stop rather than bypassing the completion gate.
+[39m [38;2;229;229;231mWhen the report is complete, append [38;5;2mdone [at=<epoch>]: {one-line conclusion}[38;2;229;229;231m to the status file and stop.
+[39m [38;2;229;229;231mIf your findings reveal work that should ship (e.g. you reproduced a bug and the fix is clear), say so in the report; firstmate may promote this task in place, and you would then receive
+[39m [38;2;229;229;231mmode-specific ship instructions as a follow-up message.[39m
+
+
+[49m [3m[38;2;95;102;115mI'm going to list the repo root first, then check the inbox, and after that read the captain-hold-lifecycle skill.[0m
+
+[38;2;107;114;128m╭───[39m [38;2;156;163;176mListing repo root and inbox[39m [38;2;107;114;128m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│[39m   [38;2;0;255;136mls[38;2;232;236;244m -la ~/.treehouse/labproj-6e64af/1/labproj[39m                                                                                                                                      [38;2;107;114;128m│
+│[39m   [38;2;255;71;87m× [38;2;0;255;136mgit[38;2;232;236;244m -C ~/.treehouse/labproj-6e64af/1/labproj log --oneline -1[39m  [38;2;255;71;87mexit 128[39m                                                                                                         [38;2;107;114;128m│
+│[39m   [38;2;0;255;136mfind[38;2;232;236;244m /tmp/fm-lab.nfMc8E/state/sbx1.inbox -maxdepth 1 -name *.msg[38;2;0;180;255m 🔇 err → [38;2;0;255;136msort[38;2;232;236;244m -V[39m                                                                                                                  [38;2;107;114;128m│
+│[39m   [38;2;0;255;136mdate[38;2;232;236;244m +%s[39m                                                                                                                                                                                           [38;2;107;114;128m│
+├───[39m Output [38;2;107;114;128m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│[39m [38;2;156;163;176mtotal 12[39m                                                                                                                                                                                             [38;2;107;114;128m│
+│[39m [38;2;156;163;176mdrwxr-xr-x 2 dominikbullo users 4096 Dec 11 16:35 .[39m                                                                                                                                                  [38;2;107;114;128m│
+│[39m [38;2;156;163;176mdrwx------ 3 dominikbullo users   60 Dec 11 16:36 ..[39m                                                                                                                                                 [38;2;107;114;128m│
+│[39m [38;2;156;163;176m-rw-r--r-- 1 dominikbullo users   67 Dec 11 16:35 .git[39m                                                                                                                                               [38;2;107;114;128m│
+│[39m [38;2;156;163;176m-rw-r--r-- 1 dominikbullo users    3 Dec 11 16:35 README.md[39m                                                                                                                                          [38;2;107;114;128m│
+│[39m [38;2;156;163;176mfatal: gitfile does not point to a valid repository: ~/.treehouse/labproj-6e64af/1/labproj/.git[39m                                                                                     [38;2;107;114;128m│
+│[39m [38;2;156;163;176m1797003398[39m                                                                                                                                                                                           [38;2;107;114;128m│
+╰───[39m [38;2;107;114;128m⏱ 30ms/5m[39m [38;2;107;114;128m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+[39m [38;2;0;255;136m✔[39m [1mRead[0m [38;2;0;180;255m~/.no-mistakes/worktrees/86f3a7716597/01M9JVH8M69ZQRSKWHVD24X9J7/.agents/skills/captain-hold-lifecycle/SKILL.md[39m
+
+ [3m[38;2;95;102;115mThe .git file points to a repository that doesn't exist, so I'll note that in the report. Next I'm checking the .git contents and the README.[0m
+
+[38;2;107;114;128m╭───[39m [38;2;156;163;176mInspecting .git pointer and README[39m [38;2;107;114;128m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│[39m   [38;2;0;255;136mcat[38;2;232;236;244m ~/.treehouse/labproj-6e64af/1/labproj/.git[39m                                                                                                                                    [38;2;107;114;128m│
+│[39m   [38;2;0;255;136mprint([38;2;212;192;144m"---"[38;2;0;180;255m)[39m                                                                                                                                                                                       [38;2;107;114;128m│
+│[39m   [38;2;0;255;136mcat[38;2;232;236;244m -A ~/.treehouse/labproj-6e64af/1/labproj/README.md[39m                                                                                                                            [38;2;107;114;128m│
+├───[39m Output [38;2;107;114;128m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│[39m [38;2;156;163;176mgitdir: /tmp/fm-lab.nfMc8E/projects/labproj/.git/worktrees/labproj[39m                                                                                                                                   [38;2;107;114;128m│
+│[39m [38;2;156;163;176m---[39m                                                                                                                                                                                                  [38;2;107;114;128m│
+│[39m [38;2;156;163;176mhi$[39m                                                                                                                                                                                                  [38;2;107;114;128m│
+╰───[39m [38;2;107;114;128m⏱ 2ms/5m[39m [38;2;107;114;128m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+[38;2;255;71;87m╭───[39m [38;2;156;163;176mChecking gitdir target existence[39m [38;2;255;71;87m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│[39m   [38;2;255;71;87m× [38;2;0;255;136mls[38;2;232;236;244m -la /tmp/fm-lab.nfMc8E/projects/labproj/.git/worktrees/[38;2;0;180;255m +err[39m  [38;2;255;71;87mexit 2[39m                                                                                                                          [38;2;255;71;87m│
+│[39m   [38;2;255;71;87m× [38;2;0;255;136mls[38;2;232;236;244m -d /tmp/fm-lab.nfMc8E/projects/labproj[38;2;0;180;255m +err[39m  [38;2;255;71;87mexit 2[39m                                                                                                                                           [38;2;255;71;87m│
+├───[39m Output [38;2;255;71;87m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│[39m [38;2;156;163;176mls: cannot access '/tmp/fm-lab.nfMc8E/projects/labproj/.git/worktrees/': No such file or directory[39m                                                                                                   [38;2;255;71;87m│
+│[39m [38;2;156;163;176mls: cannot access '/tmp/fm-lab.nfMc8E/projects/labproj': No such file or directory[39m                                                                                                                   [38;2;255;71;87m│
+╰───[39m [38;2;107;114;128m⏱ 2ms/5m · [38;2;255;71;87m✘ 2[39m [38;2;255;71;87m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+[38;2;0;180;255m╭───[39m [38;2;156;163;176mWriting report and attesting empty inventory[39m [38;2;0;180;255m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│[39m [38;2;107;114;128m… 11002 earlier lines[39m [38;2;107;114;128m⟦Ctrl+O: Expand⟧[39m                                                                                                                                                               [38;2;0;180;255m│
+│[39m       [38;2;0;180;255mcase "pr-policy":[39m  [38;2;107;114;128m↳[39m                                                                                                                                                                           [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136mshift[0m                                                                                                                                                                                        [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136mcommand_pr_policy([38;2;212;192;144mf"{args}"[38;2;0;180;255m)[0m                                                                                                                                                                 [38;2;0;180;255m│
+│[39m       [38;2;0;180;255mcase "settle-pr":[39m  [38;2;107;114;128m↳[39m                                                                                                                                                                           [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136mshift[0m                                                                                                                                                                                        [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136mcommand_settle_pr([38;2;212;192;144mf"{args}"[38;2;0;180;255m)[0m                                                                                                                                                                 [38;2;0;180;255m│
+│[39m       [38;2;0;180;255mcase "-h" | "--help":[39m  [38;2;107;114;128m↳[39m                                                                                                                                                                       [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136musage([38;2;0;180;255m)[0m                                                                                                                                                                                      [38;2;0;180;255m│
+│[39m       [38;2;0;180;255mcase "*":[39m  [38;2;107;114;128m↳[39m                                                                                                                                                                                   [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136musage([38;2;0;180;255m) >&2[0m                                                                                                                                                                                  [38;2;0;180;255m│
+│[39m         [2m[38;2;0;255;136mexit([38;2;212;192;144m"2"[38;2;0;180;255m)[0m                                                                                                                                                                                    [38;2;0;180;255m│
+│[39m     [38;2;232;236;244m└[39m                                                                                                                                                                                                [38;2;0;180;255m│
+│[39m   [38;2;0;255;136mprint([38;2;212;192;144mf"exit={status}"[38;2;0;180;255m)[39m                                                                                                                                                                            [38;2;0;180;255m│
+│[39m   [38;2;0;180;255md = {run-worktree}/bin[39m  [38;2;156;163;176m‹[39m [38;2;232;236;244md[39m [38;2;156;163;176m=[39m [38;2;212;192;144m"{run-worktree}/bin"[38;2;156;163;176m · [38;2;232;236;244md[39m [38;2;156;163;176m=[39m     [38;2;0;180;255m│
+│[39m   [38;2;212;192;144m"{run-worktree}/bin"[38;2;156;163;176m · [38;2;232;236;244md[39m [38;2;156;163;176m=[39m [38;2;212;192;144m"{run-worktree}/bin"[39m [38;2;156;163;176m›[39m            [38;2;0;180;255m│
+│[39m   [38;2;0;180;255md = {run-worktree}/bin[39m  [38;2;156;163;176m‹[39m [38;2;232;236;244md[39m [38;2;156;163;176m=[39m [38;2;212;192;144m"{run-worktree}/bin"[39m [38;2;156;163;176m›[39m         [38;2;0;180;255m│
+│[39m   [38;2;0;180;255md = {run-worktree}/bin[39m  [38;2;156;163;176m‹[39m [38;2;232;236;244md[39m [38;2;156;163;176m=[39m [38;2;212;192;144m"{run-worktree}/bin"[39m [38;2;156;163;176m›[39m         [38;2;0;180;255m│
+│[39m   [38;2;0;180;255md = {run-worktree}/bin[39m  [38;2;156;163;176m‹[39m [38;2;232;236;244md[39m [38;2;156;163;176m=[39m [38;2;212;192;144m"{run-worktree}/bin"[39m [38;2;156;163;176m›[39m         [38;2;0;180;255m│
+│[39m   [38;2;0;180;255md = {run-worktree}/bin[39m  [38;2;156;163;176m‹[39m [38;2;232;236;244md[39m [38;2;156;163;176m=[39m [38;2;212;192;144m"{run-worktree}/bin"[39m [38;2;156;163;176m›[39m         [38;2;0;180;255m│
+├───[39m Output [38;2;0;180;255m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│[39m [38;2;156;163;176mcomplete: sbx1 captain-call inventory reviewed[39m                                                                                                                                                       [38;2;0;180;255m│
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+[39m [38;2;156;163;176m ⎋[39m [38;2;107;114;128mWriting report and attesting empty inventory[39m
+
+❯
+ [38;2;0;180;255m◒ Opus 5.5[39m [38;2;42;48;56m·[39m [38;2;232;236;244m📁 ~/.treehouse/labproj-6e64af/1/labproj[39m                                                                               ◫ [38;2;156;163;176m5.3%/1M[39m [38;2;156;163;176m⟲[39m [38;2;42;48;56m·[39m [38;2;212;192;144m⤵ 759[39m [38;2;42;48;56m·[39m [38;2;0;130;179m⤴ 1.7K[39m [38;2;42;48;56m·[39m ⏱ 5h [38;2;156;163;176m36% (4h 44m)[39m · 7d [38;2;156;163;176m13% (6d 18h)[39m

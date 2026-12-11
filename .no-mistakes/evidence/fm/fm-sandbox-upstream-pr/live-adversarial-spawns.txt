@@ -1,0 +1,91 @@
+=== strict refuses an unmapped scout
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/worker-sandbox
+  enforce=strict
+  kind:ship=lab
+$ fm-spawn.sh a1 <proj> --scout 
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: config/sandbox enforce=strict maps no profile for scout spawns of labproj; add project:labproj=<profile> or a default= line
+exit=1
+meta exists: no
+worker window: none
+non-dry-run wrapper calls: 0
+
+=== strict refuses --sandbox off
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/worker-sandbox
+  enforce=strict
+  kind:scout=lab
+$ fm-spawn.sh a2 <proj> --scout --sandbox off
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: config/sandbox enforce=strict refuses --sandbox off; set enforce=on to allow a per-spawn waiver
+exit=1
+meta exists: no
+worker window: none
+non-dry-run wrapper calls: 0
+
+=== missing wrapper refuses a mapped scout
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/does-not-exist
+  enforce=on
+  kind:scout=lab
+$ fm-spawn.sh a3 <proj> --scout 
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: sandbox profile lab cannot be applied: the sandbox wrapper '/tmp/fm-lab.nfMc8E/wrap/does-not-exist' is not installed (not executable at '/tmp/fm-lab.nfMc8E/wrap/does-not-exist'); fix the wrapper named in config/sandbox, or --sandbox off where config/sandbox enforce=on allows it, and the worker was not launched
+exit=1
+meta exists: no
+worker window: none
+non-dry-run wrapper calls: 0
+
+=== wrapper dry-run rejecting an unknown profile refuses
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/worker-sandbox
+  enforce=on
+  kind:scout=lab
+$ fm-spawn.sh a4 <proj> --scout --sandbox nope
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: sandbox profile nope cannot be applied: the sandbox wrapper '/tmp/fm-lab.nfMc8E/wrap/worker-sandbox' does not accept --profile nope with --ro, --rw, --rw-create, --env and --host-helper (profile unknown or wrapper too old); fix the wrapper named in config/sandbox, or --sandbox off where config/sandbox enforce=on allows it, and the worker was not launched
+exit=1
+meta exists: no
+worker window: none
+non-dry-run wrapper calls: 0
+
+=== non-omp harness refuses under a mapped profile
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/worker-sandbox
+  enforce=on
+  kind:scout=lab
+$ fm-spawn.sh a5 <proj> --scout --harness claude
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: sandbox profile lab wraps only the omp harness (its busy relay is omp-specific), not claude; spawn on omp, or --sandbox off where config/sandbox enforce=on allows it
+exit=1
+meta exists: no
+worker window: none
+non-dry-run wrapper calls: 0
+
+=== malformed config refuses
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/worker-sandbox
+  enforce=maybe
+$ fm-spawn.sh a6 <proj> --scout 
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: config/sandbox enforce must be off, on or strict (line 2: 'maybe')
+exit=1
+meta exists: no
+worker window: none
+non-dry-run wrapper calls: 0
+
+=== enforce=off kill switch launches plain
+config/sandbox:
+  wrapper=/tmp/fm-lab.nfMc8E/wrap/worker-sandbox
+  enforce=off
+  kind:scout=lab
+$ fm-spawn.sh a7 <proj> --scout --harness omp
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+spawned a7 harness=omp kind=scout window=primary:fm-a7 worktree=~/.treehouse/labproj-6e64af/2/labproj
+exit=0
+meta exists: yes:
+worker window: fm-a7
+non-dry-run wrapper calls: 0
+
+ADV_DONE

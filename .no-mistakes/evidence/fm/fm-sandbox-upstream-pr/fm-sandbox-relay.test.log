@@ -9,3 +9,4 @@ ok - relay: run applies a file written while it polls and ends when teardown rem
 ok - relay: a relay whose incarnation was re-armed ends by itself
 ok - relay: TERM drains the final edge, then ends
 all fm-sandbox-relay tests passed
+exit=0
