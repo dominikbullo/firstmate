@@ -1,0 +1,17 @@
+## git diff --stat origin/main(f184e176)..HEAD -- .github
+(empty = no net CI change)
+## merge-base check
+f184e176873bca1918c0a9994deac0487902adb0
+f184e176873bca1918c0a9994deac0487902adb0
+ bin/fm-sandbox-lib.sh                              | 287 +++++++
+ bin/fm-sandbox-relay.sh                            | 227 ++++++
+ bin/fm-spawn.sh                                    | 325 +++++++-
+ bin/fm-teardown.sh                                 |   6 +-
+ docs/configuration.md                              | 104 +++
+ docs/scripts.md                                    |   2 +
+ .../fm-spawn-default-omp-scout-427056c4.golden     |  48 ++
+ tests/fm-backend-t3code.test.sh                    |   1 +
+ tests/fm-sandbox-relay.test.sh                     | 305 ++++++++
+ tests/fm-spawn-sandbox.test.sh                     | 858 +++++++++++++++++++++
+ tests/fm-teardown.test.sh                          |  24 +
+ 11 files changed, 2155 insertions(+), 32 deletions(-)

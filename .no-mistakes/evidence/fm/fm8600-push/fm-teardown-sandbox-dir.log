@@ -1,0 +1,4 @@
+ok - teardown leaves a merge cleanup request for the detached cleanup that owns it
+ok - teardown removes state/<id>.sbx, the sandboxed worker's relay spool and helper
+selected teardown tests passed
+exit=0
