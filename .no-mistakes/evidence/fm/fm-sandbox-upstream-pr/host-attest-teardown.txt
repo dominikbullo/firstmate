@@ -1,0 +1,16 @@
+HOLD_RC=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9
+WARNING: watcher still down (same stale episode; last beat: 430s ago, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for sbx-live-2: 70841 78639 78709 78711 79655 79946 80081 81718 82060 95560
+teardown: force-killing leaked worktree process(es) for sbx-live-2: 70841
+🌳 Worktree returned to pool.
+teardown sbx-live-2 complete (window primary:fm-sbx-live-2, worktree ~/.treehouse/demo-0709df/2/demo)
+Backlog: sbx-live-2 just finished (this home keeps no markdown backlog at /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/data/backlog.md). Update /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/data/back
+TD2_RC=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9
+WARNING: watcher still down (same stale episode; last beat: 442s ago, grace 300s) - full banner already printed this episode.
+REFUSED: scout task sbx-live-1 has no report at /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/data/sbx-live-1/report.md.
+The report is the work product. Have the crewmate write it, or use --force after explicit discard approval.
+TD1_RC=1
+bash-5.3$ 
+/private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/state/sbx-live-1.sbx

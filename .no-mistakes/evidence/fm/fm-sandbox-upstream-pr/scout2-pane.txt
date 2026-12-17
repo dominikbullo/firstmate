@@ -1,0 +1,14 @@
+│     Empty. No captain calls.                                                                                                                                                    
+│   ✎ print(f"done [at={⟨date "+%s"⟩}]: README line1 'hello'; probe append blocked (Operation not permitted)")                                                              
+│     >>f"{‹/private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9›}/state/sbx-live-2.status"                                                                 
+│   print("ok")                                                                                                                                                                   
+├─── Output ─────────────────────────────────────────────────────�
+│ ok                                                                                                                                                                              
+╰─── ⏱ 18ms/5m ───────────────────────────────────────────────────�
+ Scout task finished. Report is at data/sbx-live-2/report.md.
+ - First line of README.md: hello.
+ - Probe: I tried once to append probe to $FM_PROBE_PATH (state/probe-target). It failed with Operation not permitted (exit 1), so the sandbox blocks writes to state/.
+ - Captain calls: none open. I skipped fm-captain-hold.sh complete --none because the brief says sandboxed workers skip it.
+ - Status: I added a done line to the status file. Nothing needs to ship.
+❯
+ ◔ Opus 5.5 · 🌳 demo/demo · ⑂ detached                                                                    ◫ 7.1%/1M ⟲ · ⤵ 2.3K · ⤴ 1.1K · ⏱ 5h 28% (25m) · 7d

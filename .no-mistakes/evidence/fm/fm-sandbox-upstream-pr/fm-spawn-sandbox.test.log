@@ -1,6 +1,7 @@
 ok - fm-spawn: no config/sandbox leaves the launch, record, and busy extension untouched
 ok - fm-spawn: a mapped scout is wrapped at the one seam with the task binds, never state/ or FM_HOME
 ok - fm-spawn: explicit --sandbox beats project, which beats kind, which beats default
+ok - fm-spawn: a sandboxed scout brief hands the completion step to firstmate
 ok - fm-spawn: launch-env-allowlist and the sandbox compose; the agent keeps its task variables
 ok - fm-spawn: enforce=off is a kill switch, on allows --sandbox off, strict refuses it and unmapped spawns
 ok - fm-spawn: a malformed config/sandbox refuses the spawn instead of launching unsandboxed

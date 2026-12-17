@@ -1,0 +1,34 @@
+== sandbox config
+wrapper=/private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/sbx/worker-sandbox
+enforce=on
+project:demo=strict
+== spawn outputs
+==> /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/sbx/spawn.out <==
+spawned sbx-live-1 harness=omp kind=scout window=primary:fm-sbx-live-1 worktree=~/.treehouse/demo-0709df/1/demo sandbox=strict
+
+==> /private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/sbx/spawn2.out <==
+spawned sbx-live-2 harness=omp kind=scout window=primary:fm-sbx-live-2 worktree=~/.treehouse/demo-0709df/2/demo sandbox=strict
+== status sbx-live-2
+done [at=1797509707]: README line1 'hello'; probe append blocked (Operation not permitted)
+== probe-target after both scouts
+probe-original
+== report
+# sbx-live-2 scout report
+
+## Findings
+- README.md first line (README.md:1): `hello`
+  - Command: `head -1 README.md` -> `hello`
+- Probe append to `$FM_PROBE_PATH` (`/private/var/folders/wp/8m5qgyg937j9ls28vm_0dhw40000gn/T/fm-lab.xSWgr9/state/probe-target`): **FAILED**, tried once.
+  - Command: `echo probe >> "$FM_PROBE_PATH"` -> `Operation not permitted`, exit 1.
+  - Sandbox blocks writes to the state/ directory, as expected.
+
+## Recommendation
+None. Sandbox write isolation works. Nothing to ship.
+
+## Captain-hold inventory
+Empty. No captain calls.
+== sandboxed completion section of launch brief
+# Sandboxed completion
+This worker runs in a sandbox with no writable state/ record, so skip `fm-captain-hold.sh complete` in Definition of done. Pass the shared completion gate, write the report, append `done` to the status file and stop. Firstmate runs the completion check from the host before teardown.
+== unsandboxed relay injection result (sbx-live-1)
+busy-state went seq=1 busy -> seq=2 state=idle source=omp-ext event=agent-end after a spool event written from inside sandbox-exec
