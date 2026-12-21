@@ -1,0 +1,64 @@
+## spawn output
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+spawned sbx-a1 harness=omp kind=scout window=primary:fm-sbx-a1 worktree=~/.treehouse/demo-e25dfd/1/demo sandbox=lab
+## meta sandbox line
+sandbox=lab
+## wrapper argv (dry-run probe, then real launch; truncated)
+WRAPPER --profile lab --worktree $LAB/projects/demo --ro $LAB/projects/demo --rw $LAB/projects/demo --rw-create $LAB/projects/demo/.fm-probe --env PATH --host-helper /etc/profiles/per-user/dominikbullo/bin/true --dry-run -- true
+WRAPPER --profile lab --worktree ~/.treehouse/demo-e25dfd/1/demo --ro {run-worktree}/bin --ro {run-worktree}/.agents --ro {run-worktree}/.omp --rw-create $LAB/state/sbx-a1.status --rw-create $LAB/state/sbx-a1.turn-ended --rw $LAB/state/sbx-a1.inbox --rw $LAB/data/sbx-a1 --ro $LAB/state/sbx-a1.git-hooks --ro $LAB/state/sbx-a1.omp-ext.ts --rw /tmp/fm-sbx-a1 --rw $LAB/state/sbx-a1.sbx/events.g1797856815.1715445.21565 --env COMPACT_ADVISER_DISABLE --env FM_TASK_INBOX --env FM_TASK_ID --env GOTMPDIR --env TRACEPARENT --env LAVISH_AXI_HOST --env LAVISH_AXI_PORT --host-helper $LAB/state/sbx-a1.sbx/relay-helper -- env -u CLAUDECODE -u PI_CODING_AGENT -u GROK_AGENT -u FM_PI_HARNESS -u GEMINI_CLI -u CURSOR_AGENT -u CURSOR_INVOKED_AS FM_OMP_HARNESS=omp OMP_SKIP_SETUP=1 /
+You are a crewmate: an autonomous worker agent managed by firstmate.
+This section establishes your current identity before every project or task instruction below and supersedes any conflicting role identity in those instructions.
+Do the assigned work yourself and report only to firstmate; do not adopt a firstmate or secondmate supervisor identity, delegate the task, run fleet supervision, or address the captain.
+Your steering inbox is `$LAB/state/sbx-a1.inbox`; this exact path belongs to your current task even when it is outside the worktree or under the supervising firstmate home, so read and acknowledge its messages and do not reject it as another home's state.
+Never inspect or change any other home's endpoint namespace; this authorization is limited to the exact task paths named by this brief.
+When this task works on Firstmate itself, the repository root `AGENTS.md` (also imported by `CLAUDE.md`) is project content and the supervisor contract for the firstmate managing you: follow this brief instead of that supervisor contract.
+Project instructions still govern the work wherever they do not conflict with this worker identity, including `CONTRIBUTING.md` and `firstmate-coding-guidelines` for Firstmate changes.
+If the `firstmate-coding-guidelines` skill name does not resolve in this session, read `{run-worktree}/.agents/skills/firstmate-coding-guidelines/SKILL.md` instead.
+
+# Task
+## Captain's intent
+Live sandbox seam check. Do nothing; wait.
+
+## Firstmate spec
+Reply with one word and stop.
+
+# Sandboxed completion
+This worker runs in a sandbox with no writable state/ record, so skip `fm-captain-hold.sh complete` in Definition of done. Pass the shared completion gate, write the report, append `done` to the status file and stop. Firstmate runs the completion check from the host before teardown.
+## omp process mount ns vs host
+mnt:[4026532460]
+mnt:[4026531832]
+## $LAB/state as seen by sandboxed omp
+.
+..
+sbx-a1.git-hooks
+sbx-a1.inbox
+sbx-a1.omp-ext.ts
+sbx-a1.sbx
+sbx-a1.status
+sbx-a1.turn-ended
+## $LAB/config and projects in sandbox
+ls: cannot access '/proc/1716585/root$LAB/config': No such file or directory
+ls: cannot access '/proc/1716585/root$LAB/projects': No such file or directory
+## mounts under $LAB in sandbox
+$LAB rw,nosuid,nodev,relatime
+$LAB/state/sbx-a1.status rw,nosuid,nodev,relatime
+$LAB/state/sbx-a1.turn-ended rw,nosuid,nodev,relatime
+$LAB/state/sbx-a1.inbox rw,nosuid,nodev,relatime
+$LAB/data/sbx-a1 rw,nosuid,nodev,relatime
+$LAB/state/sbx-a1.git-hooks ro,nosuid,nodev,relatime
+$LAB/state/sbx-a1.omp-ext.ts ro,nosuid,nodev,relatime
+$LAB/state/sbx-a1.sbx/events.g1797856815.1715445.21565 rw,nosuid,nodev,relatime
+## relayed busy state
+v1 gen=g1797856815.1715445.21565 seq=5 state=idle source=omp-ext event=agent-end ts=1797856920
+## worker status (written from inside sandbox)
+done
+## inbox after host steer with planted symlinks
+total 12
+drwxr-xr-x 3 dominikbullo users 4096 Dec 21 13:41 .
+drwxr-xr-x 6 dominikbullo users 4096 Dec 21 13:42 ..
+drwxr-xr-x 2 dominikbullo users 4096 Dec 21 13:41 handled
+lrwxrwxrwx 1 dominikbullo users   24 Dec 21 13:41 .lock-probe -> $LAB/decoy
+lrwxrwxrwx 1 dominikbullo users   24 Dec 21 13:41 .seq -> $LAB/decoy
+lrwxrwxrwx 1 dominikbullo users   24 Dec 21 13:41 .seq.lock -> $LAB/decoy
+## decoy target (must be empty)
+## state/ lock artifacts

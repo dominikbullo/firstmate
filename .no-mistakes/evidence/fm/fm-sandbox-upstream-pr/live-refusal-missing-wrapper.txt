@@ -1,0 +1,7 @@
+fm-gate-refuse: gate agent lifecycle permitted only against lab home $LAB
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: sandbox profile lab cannot be applied: the sandbox wrapper '$LAB/wbin/missing-wrapper' is not installed (not executable at '$LAB/wbin/missing-wrapper'); fix the wrap
+per named in config/sandbox, or --sandbox off where config/sandbox enforce=on allows it, and the worker was not launched
+SPAWN_RC=1
+0
+bash-5.3$
