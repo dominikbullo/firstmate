@@ -1,0 +1,8 @@
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.qUbtMj
+error: sandbox profile bogus cannot be applied: the sandbox wrapper '/tmp/fm-lab.qUbtMj/opbin/worker-sandbox' does not accept --profile bogus with --ro, --rw, --rw-create, --env and --host-helper (profile unknown or wrapper too old); fix the wrapper named in config/sandbox, or --sandbox off where config/sandbox enforce=on allows it, and the worker was not launched
+SPAWN_RC=1
+--- windows after:
+bash
+fm-sbx-scout
+--- meta for sbx-bad:
+ls: cannot access '/tmp/fm-lab.qUbtMj/state/sbx-bad.meta': No such file or directory

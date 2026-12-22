@@ -1,0 +1,19 @@
+busy-state:
+v1 gen=g1797894040.1696206.16178 seq=3 state=idle source=omp-ext event=agent-end ts=1797894076
+
+== planted symlink report
+$ bin/fm-report-read.sh data/sbx-scout/report.md
+refused: /tmp/fm-lab.qUbtMj/data/sbx-scout/report.md is not a regular file of at most 1048576 bytes, or is a symlink
+rc=1
+== teardown with symlinked report
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.qUbtMj
+REFUSED: scout task sbx-scout report at /tmp/fm-lab.qUbtMj/data/sbx-scout/report.md is a symlink in the sandboxed worker's writable data directory.
+Replace it with a regular file, or use --force after explicit discard approval.
+rc=1
+== FIFO report
+refused: /tmp/fm-lab.qUbtMj/data/sbx-scout/report.md is not a regular file of at most 1048576 bytes, or is a symlink
+rc=1 (124 would mean blocked)
+== regular report
+# Report
+ready
+rc=0

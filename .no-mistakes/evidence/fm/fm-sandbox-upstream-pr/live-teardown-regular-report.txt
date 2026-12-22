@@ -1,0 +1,11 @@
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.qUbtMj
+fm-captain-hold: origin sbx-scout has no completed captain-call inventory
+REFUSED: scout task sbx-scout has not passed the captain-call completion gate.
+Inventory its report and any visual review through bin/fm-captain-hold.sh before teardown.
+rc=1
+warning: lsof is unavailable; cannot resolve the tmux pane process group for sbx-scout
+🌳 Terminated lingering processes: zsh (1696001), bash (1697387), bash (1697390), bwrap (1697391), bwrap (1697396), omp (1697399), kubernetes-mcp-server (1697675), MainThread (1697748), MainThread (1697758), MainThread (1698040), graphify-mcp (1698087), .garmin-mcp-wra (1698100), .mcp-proxy-wrap (1698286), uv (1698342), python (1698381), sleep (1720226)
+🌳 Worktree returned to pool.
+teardown sbx-scout complete (window primary:fm-sbx-scout, worktree ~/.treehouse/demo-9f86d9/1/demo)
+Backlog: sbx-scout just finished (this home keeps no markdown backlog at /tmp/fm-lab.qUbtMj/data/backlog.md). Update /tmp/fm-lab.qUbtMj/data/backlog.md - move sbx-scout to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+leftover procs above (none expected)

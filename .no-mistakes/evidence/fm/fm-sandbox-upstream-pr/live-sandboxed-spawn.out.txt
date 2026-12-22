@@ -1,0 +1,3 @@
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.qUbtMj
+spawned sbx-scout harness=omp kind=scout window=primary:fm-sbx-scout worktree=~/.treehouse/demo-9f86d9/1/demo sandbox=scout-ro
+SPAWN_RC=0

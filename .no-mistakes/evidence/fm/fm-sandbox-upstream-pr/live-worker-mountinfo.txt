@@ -1,0 +1,10 @@
+/ ro,nosuid,nodev,relatime
+/tmp rw,nosuid,nodev,relatime
+~/.treehouse/demo-9f86d9/1/demo rw,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/state/sbx-scout.status rw,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/state/sbx-scout.turn-ended rw,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/state/sbx-scout.inbox rw,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/data/sbx-scout rw,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/state/sbx-scout.git-hooks ro,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/state/sbx-scout.omp-ext.ts ro,nosuid,nodev,relatime
+/tmp/fm-lab.qUbtMj/state/sbx-scout.sbx/events.g1797894040.1696206.16178 rw,nosuid,nodev,relatime
